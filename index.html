@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Abdur Raheem Embroidery</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #162033;
+      --card-2: #1f2c44;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --border: #2b3a55;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #162033 0%, #1b2840 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .brand-sub a {
+      color: #6ee7b7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-admin {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .center-card {
+      text-align: center;
+      padding: 26px 18px;
+      align-items: center;
+    }
+
+    .center-card h2 {
+      font-size: 1.18rem;
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .field {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="search"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 9px;
+      padding: 10px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .tab-btn.out-active {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .add-btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .thread-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .thread-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .thread-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .swatch {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #94a3b8;
+    }
+
+    .swatch.empty {
+      background: #131c2e;
+      border: 2px dashed #475569;
+    }
+
+    .thread-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .thread-code {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .thread-tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .thread-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .act-btn {
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .act-out {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .act-in {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .act-del {
+      background: transparent;
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .admin-bar {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-bar.show {
+      display: flex;
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .switch-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .switch-on {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .switch-off {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .expired-icon {
+      font-size: 2.6rem;
+      margin-bottom: 6px;
+    }
+
+    .expired-msg {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fca5a5;
+      line-height: 1.5;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .color-pick-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="color"] {
+      width: 58px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-cancel {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand-left" id="brandTapArea" title="Abdur Raheem Embroidery">
+        <div class="logo-box">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="34" width="36" height="6" rx="2.5" fill="#10b981"/>
+            <path d="M12 34V16C12 13.8 13.8 12 16 12H36C38.2 12 40 13.8 40 16V23C40 24.6 38.7 26 37 26H27V34" stroke="#6ee7b7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="17" y="6" width="6" height="6" rx="1.5" fill="#f59e0b"/>
+            <path d="M20 12V20" stroke="#fcd34d" stroke-width="2" stroke-linecap="round"/>
+            <line x1="34" y1="26" x2="34" y2="31" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="34" cy="32.5" r="1.4" fill="#10b981"/>
+            <circle cx="21" cy="19" r="2.2" fill="#10b981"/>
+            <rect x="27" y="16" width="8" height="4" rx="1" fill="#334155"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Abdur Raheem Embroidery</h1>
+          <div class="brand-sub">
+            Mohammed Waseem • <a href="tel:03148028739" onclick="event.stopPropagation()">03148028739</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-sm btn-admin hidden" id="toggleAdminPanelBtn">👑 Admin</button>
+        <button class="btn-sm hidden" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="card center-card" id="loadingScreen">
+      <h2>Connecting...</h2>
+      <p class="muted">Loading live thread inventory, please wait.</p>
+    </div>
+
+    <!-- First-Time Setup Screen -->
+    <div class="card hidden" id="setupScreen">
+      <h2>Initial Owner Setup</h2>
+      <p class="muted">One-time setup. Set your Secret Admin PIN and Staff PIN. Your initial shade list will be loaded automatically.</p>
+      <div class="field">
+        <label for="setupAdminPin">Secret Admin PIN (Owner Only)</label>
+        <input type="password" id="setupAdminPin" placeholder="e.g. 7860" />
+      </div>
+      <div class="field">
+        <label for="setupStaffPin">Staff Access PIN (For Staff)</label>
+        <input type="text" id="setupStaffPin" placeholder="e.g. 1234" />
+      </div>
+      <button class="btn-primary" id="saveSetupBtn">Complete Setup</button>
+    </div>
+
+    <!-- Credits Expired Screen -->
+    <div class="card center-card hidden" id="expiredScreen">
+      <div class="expired-icon">⛔</div>
+      <p class="expired-msg">Your credits have expired. Please contact Waseem to recharge.</p>
+      <p class="muted" style="margin-top:8px;">Contact: 03148028739</p>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="card hidden" id="loginScreen">
+      <h2>Enter Access PIN</h2>
+      <p class="muted">Enter your PIN to access thread inventory.</p>
+      <div class="field">
+        <input type="password" id="loginPinInput" placeholder="Enter PIN" />
+      </div>
+      <button class="btn-primary" id="loginBtn">Unlock</button>
+    </div>
+
+    <!-- Admin Master Control Panel -->
+    <div class="admin-bar" id="adminPanel">
+      <div class="admin-row">
+        <strong>👑 Admin Controls</strong>
+        <button class="btn-sm" id="closeAdminPanelBtn">Hide</button>
+      </div>
+      <div class="admin-row">
+        <span>App Access (All Devices):</span>
+        <button class="switch-btn switch-on" id="appPowerBtn">ON</button>
+      </div>
+      <div class="admin-row">
+        <span>Allow Staff to Edit Stock:</span>
+        <button class="switch-btn switch-off" id="staffEditBtn">OFF</button>
+      </div>
+      <div class="admin-row" style="flex-wrap:wrap;">
+        <button class="btn-sm" id="openPinChangeBtn">Change PINs</button>
+        <button class="btn-sm" id="exportBackupBtn">Export Backup</button>
+      </div>
+    </div>
+
+    <!-- Main Stock Screen -->
+    <div class="card hidden" id="mainScreen">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabAvailable">Available (<span id="availCount">0</span>)</button>
+        <button class="tab-btn" id="tabOut">Out of Stock (<span id="outCount">0</span>)</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search shade number..." />
+        <button class="add-btn hidden" id="openAddModalBtn">+ Add</button>
+      </div>
+
+      <div class="thread-list" id="threadList"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Thread Modal -->
+  <div class="modal-backdrop" id="threadModal">
+    <div class="modal">
+      <h2 id="threadModalTitle">Add New Shade</h2>
+      <div class="field">
+        <label for="shadeCodeInput">Shade / Thread Number</label>
+        <input type="text" id="shadeCodeInput" placeholder="e.g. 6215 or 4011" />
+        <span class="muted" id="catalogHint" style="font-size:0.75rem;"></span>
+      </div>
+      <div class="field">
+        <label>Shade Color</label>
+        <div class="color-pick-row">
+          <input type="color" id="shadeColorInput" value="#10b981" />
+          <label style="display:flex;align-items:center;gap:6px;font-weight:400;font-size:0.82rem;">
+            <input type="checkbox" id="noColorCheck" /> No color yet
+          </label>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelThreadModalBtn">Cancel</button>
+        <button class="btn-primary" id="saveThreadBtn" style="width:auto;padding:10px 18px;">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Secret PIN Modal -->
+  <div class="modal-backdrop" id="adminPinModal">
+    <div class="modal">
+      <h2>Admin Unlock</h2>
+      <div class="field">
+        <label for="secretAdminPinInput">Enter Admin PIN</label>
+        <input type="password" id="secretAdminPinInput" placeholder="Admin PIN" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelAdminPinBtn">Cancel</button>
+        <button class="btn-primary" id="confirmAdminPinBtn" style="width:auto;padding:10px 18px;">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change PINs Modal -->
+  <div class="modal-backdrop" id="changePinsModal">
+    <div class="modal">
+      <h2>Change Access PINs</h2>
+      <div class="field">
+        <label for="newAdminPin">Admin PIN</label>
+        <input type="text" id="newAdminPin" />
+      </div>
+      <div class="field">
+        <label for="newStaffPin">Staff PIN (Changing this signs out current staff)</label>
+        <input type="text" id="newStaffPin" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelChangePinsBtn">Cancel</button>
+        <button class="btn-primary" id="saveNewPinsBtn" style="width:auto;padding:10px 18px;">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_BASE = "https://abdur-raheem-embroidery-7a9f1-default-rtdb.firebaseio.com/abdur_raheem_embroidery";
+
+    const CANDLE_CATALOG = {
+      "8161":"#d6ceb8","6068":"#dcd0a6","6941":"#d4caa8","8551":"#ccc4a8","6780":"#ded6b2","8761":"#dcd0a2",
+      "8355":"#dccaa2","6069":"#dccc92","7866":"#ded29e","6776":"#e2d492","7861":"#dcd086","8370":"#d4c272",
+      "8368":"#dac86e","8550":"#dad4c2","6905":"#d8d0ba","8294":"#d4cbb4","6001":"#dad2be","8007":"#d8cfbc",
+      "7164":"#dcd4c2","7722":"#ded4bc","8030":"#dad0b6","8249":"#d4c4a2","8772":"#ded8c2","8062":"#ded4ba",
+      "6382":"#dcd270","7735":"#dcd062","7623":"#dcd260","6071":"#d8cc4c","8778":"#dac858","8040":"#d8ce58",
+      "8644":"#dcd03e","7883":"#eed81e","7873":"#f2e424","8684":"#e8c81e","6782":"#ecb438","6777":"#d0a430",
+      "8702":"#deb628","8622":"#eebc24","7971":"#ecb424","7780":"#f2c41e","7019":"#cda236","8647":"#ce9e3c",
+      "6118":"#ecc892","6086":"#ecc672","8226":"#daae6c","8118":"#b29268","8055":"#c28a3e","7959":"#7c6232",
+      "8659":"#ecc884","7670":"#e6b872","7960":"#e4b26a","7690":"#e4ae62","6041":"#eca82e","6042":"#e6a62c",
+      "8233":"#deaa4c","7771":"#dc9c2c","8683":"#d89c28","8354":"#be8432","6934":"#eca224","6074":"#bc862c",
+      "8181":"#aa6e22","8938":"#cc8e2c","6787":"#c08434","6073":"#da9630","8257":"#cc7e2e","7955":"#d8842a",
+      "6364":"#aa6c34","7951":"#d2802c","6788":"#e49424","6786":"#ae7634","8788":"#c0782a","8706":"#de882a",
+      "8218":"#e68224","8211":"#e67e28","8373":"#c46c2a","7882":"#dcbeaa","8224":"#e2c8b8","8769":"#debca8",
+      "8738":"#d8b6a2","8785":"#d4b094","8052":"#e0b096","8378":"#e2ac90","6094":"#e69c84","8381":"#e29c8a",
+      "8382":"#e28e7e","8386":"#e29892","8783":"#d88078","8657":"#f2b87c","8713":"#ea9a58","8634":"#f4b054",
+      "6075":"#e06e2a","8756":"#be6238","6043":"#d66a38","8631":"#dc5a48","7278":"#d45a28","8620":"#d65836",
+      "6445":"#cc4a28","6444":"#ca4628","8116":"#c4442c","8711":"#a64a2a","8693":"#aa4238","6944":"#943628",
+      "8384":"#7e3228","8189":"#e86e24","8710":"#d86c26","8641":"#d25224","8627":"#d45424","6796":"#cc3e2c",
+      "8398":"#e0c6ca","8399":"#d4b8ba","7815":"#ddb8be","8254":"#e2b6be","6225":"#e4b2be","6812":"#e0a8b8",
+      "8393":"#de9eb0","7816":"#e09eb4","6983":"#e0a8c0","8412":"#dda6be","7921":"#de9ab8","6003":"#e094b4",
+      "8255":"#e6a6c0","8632":"#e696b4","8613":"#ec9ec0","8739":"#ea8ca8","6228":"#e278a2","6994":"#ca5086",
+      "8290":"#bc5884","7990":"#cc4a86","7787":"#c84a82","8690":"#9e325c","8008":"#942a56","7669":"#aa366e",
+      "6679":"#ac346e","7710":"#98326a","8709":"#922a66","8937":"#84285c","8193":"#922a64","6819":"#78244e",
+      "8243":"#7e224e","6162":"#6a2444","6715":"#ece7da","6218":"#dc928e","8400":"#a67c7c","8198":"#946864",
+      "6215":"#e8e4dc","8047":"#825e62","8401":"#705256","8625":"#e0949c","8166":"#e28884","8392":"#dc7672",
+      "8014":"#d4685e","8178":"#d67078","7620":"#cc5e6e","6935":"#c67286","7948":"#d46e88","6005":"#c44c78",
+      "8242":"#c26282","6113":"#cc6e8a","8649":"#c85880","8411":"#be527a","7028":"#c0688c","6232":"#b26e8e",
+      "8090":"#ac6888","6148":"#a65a7e","6296":"#9c5674","7961":"#9e506e","6061":"#9c4e6c","8096":"#a25a76",
+      "8397":"#8e4a5e","7786":"#9c2a50","7984":"#be2458","7910":"#bc245c","8307":"#a6225a","8720":"#9e2452",
+      "8406":"#9c2648","8404":"#9e244a","6810":"#9a2244","8775":"#a4484e","6803":"#c84448","8717":"#b22234",
+      "8403":"#b42240","8799":"#b42648","8405":"#c84664","7993":"#b64256","7994":"#b84056","8667":"#b8264e",
+      "8617":"#c82838","8753":"#c63834","6446":"#b02a22","7878":"#ac2c22","8701":"#aa281e","6798":"#a62624",
+      "6030":"#a62222","7637":"#ac2428","6199":"#a42228","6982":"#9c2028","6977":"#a42026","8712":"#9a1e26",
+      "8144":"#961e26","7838":"#9a2224","7754":"#9e242c","6036":"#962228","7747":"#8c222e","8990":"#78242a",
+      "6806":"#76222a","8798":"#78222a","8715":"#762432","8164":"#662028","6106":"#7c202a","8413":"#702430",
+      "8666":"#722634","8051":"#bc7c6c","6179":"#945448","7
